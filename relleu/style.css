@@ -1,0 +1,1713 @@
+/* ==========================================================================
+   Sira10 · Relleu (/relleu/)
+   Estil sobri, orgànic i acollidor en sintonia amb siradeu.com
+   ========================================================================== */
+
+:root {
+    /* Paleta orgànica i càlida derivada de siradeu.com */
+    --bg-page: #faf8f4;
+    --bg-surface: #ffffff;
+    --bg-warm: #f2ede4;
+    --bg-sage-soft: #eaf6f1;
+    --bg-footer: #1f2421;
+
+    --ink-primary: #1f2421;
+    --ink-secondary: #4e5651;
+    --ink-muted: #707872;
+    --ink-on-dark: #f4f2ec;
+
+    /* Color principal de Sira10 (#56CCA1) amb variant accessible per a text */
+    --brand-mint: #56cca1;
+    --brand-sage: #2e8b6a;
+    --brand-sage-dark: #236e53;
+    --accent-clay: #b86b52;
+
+    --border-subtle: rgba(31, 36, 33, 0.1);
+    --border-strong: rgba(31, 36, 33, 0.18);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --shadow-soft: 0 10px 30px rgba(31, 36, 33, 0.05);
+    --shadow-card: 0 4px 18px rgba(31, 36, 33, 0.04);
+
+    --container-max: 1120px;
+    --font-sans: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    background-color: var(--bg-page);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--brand-sage-dark);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+a:hover {
+    color: var(--ink-primary);
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    color: var(--ink-primary);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+}
+
+p {
+    margin: 0 0 1rem;
+    color: var(--ink-secondary);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   Navegació
+   ========================================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 4.5rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 34px;
+    height: 34px;
+}
+
+.brand-wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.brand-wordmark sup {
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--brand-sage);
+}
+
+.brand-tag {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--border-strong);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    color: var(--brand-sage-dark);
+}
+
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background-color: var(--ink-primary);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.nav-cta:hover,
+.nav-cta:focus-visible {
+    background-color: var(--brand-sage-dark);
+    color: #fff;
+}
+
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+}
+
+@media (max-width: 920px) {
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        padding: 1rem 1.5rem 1.25rem;
+        background: var(--bg-page);
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+}
+
+/* ==========================================================================
+   Seccions i capçaleres comunes
+   ========================================================================== */
+
+.section {
+    padding: 5.5rem 0;
+}
+
+.section--warm {
+    background-color: var(--bg-warm);
+}
+
+.section--surface {
+    background-color: var(--bg-surface);
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-sage-dark);
+    margin-bottom: 0.9rem;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background-color: var(--brand-mint);
+    border-radius: 2px;
+}
+
+.section-header {
+    max-width: 44rem;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin-bottom: 0.9rem;
+}
+
+.section-lead {
+    font-size: 1.09rem;
+    color: var(--ink-secondary);
+}
+
+/* Botons */
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.45rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn--primary {
+    background-color: var(--brand-sage-dark);
+    color: #ffffff;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+    background-color: var(--ink-primary);
+    color: #ffffff;
+}
+
+.btn--outline {
+    background-color: transparent;
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+    background-color: var(--bg-surface);
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+}
+
+.btn--ghost {
+    background-color: transparent;
+    color: var(--ink-secondary);
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+    background-color: var(--bg-warm);
+    color: var(--ink-primary);
+}
+
+.print-only,
+.print-only-inline {
+    display: none;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+    padding: 4.5rem 0 5rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: clamp(2.05rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.14;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title span {
+    color: var(--brand-sage-dark);
+}
+
+.hero-lead {
+    font-size: 1.125rem;
+    color: var(--ink-secondary);
+    margin-bottom: 1.75rem;
+    max-width: 36rem;
+}
+
+.hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.hero-fact-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 0.2rem;
+}
+
+.hero-fact-value {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.hero-media {
+    position: relative;
+}
+
+.hero-photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    background-color: var(--bg-warm);
+}
+
+.hero-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.hero-caption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        padding: 3rem 0 3.75rem;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-facts {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   Història (Sira9 -> 2020 -> Sira10 -> Relleu)
+   ========================================================================== */
+
+.story-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-left: 2px solid rgba(86, 204, 161, 0.55);
+    padding-left: 1.5rem;
+}
+
+.timeline-step {
+    position: relative;
+}
+
+.timeline-step::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 7px);
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--brand-mint);
+    border: 2px solid var(--bg-surface);
+}
+
+.timeline-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--brand-sage-dark);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-step h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+}
+
+.story-prose p {
+    font-size: 1.04rem;
+    margin-bottom: 1.15rem;
+}
+
+.story-note {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-sage-soft);
+    border-left: 3px solid var(--brand-sage);
+    color: var(--ink-primary);
+    font-size: 0.96rem;
+}
+
+@media (max-width: 860px) {
+    .story-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+/* ==========================================================================
+   Valors de barri i continuïtat
+   ========================================================================== */
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+}
+
+.value-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-card);
+}
+
+.value-card h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.55rem;
+}
+
+.value-card p {
+    font-size: 0.96rem;
+}
+
+.manifesto-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.manifesto-col {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.6rem 1.75rem;
+}
+
+.manifesto-col--yes {
+    border-top: 3px solid var(--brand-sage);
+}
+
+.manifesto-col--no {
+    border-top: 3px solid var(--accent-clay);
+}
+
+.manifesto-col h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.85rem;
+}
+
+.manifesto-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.manifesto-list li {
+    position: relative;
+    padding-left: 1.35rem;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+}
+
+.manifesto-col--yes .manifesto-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand-sage-dark);
+    font-weight: 800;
+}
+
+.manifesto-col--no .manifesto-list li::before {
+    content: "×";
+    position: absolute;
+    left: 0;
+    color: var(--accent-clay);
+    font-weight: 800;
+}
+
+@media (max-width: 860px) {
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manifesto-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Distribució dels espais (~140 m2)
+   ========================================================================== */
+
+.spaces-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.space-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.space-card--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+}
+
+.space-media {
+    position: relative;
+    background-color: var(--bg-warm);
+    overflow: hidden;
+}
+
+.space-media img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.space-card--wide .space-media img {
+    aspect-ratio: auto;
+    min-height: 270px;
+}
+
+.space-media:hover img {
+    transform: scale(1.02);
+}
+
+.space-body {
+    padding: 1.6rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.space-status {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+}
+
+.space-status--occupied {
+    background-color: var(--bg-warm);
+    color: var(--ink-secondary);
+}
+
+.space-status--available {
+    background-color: var(--bg-sage-soft);
+    color: var(--brand-sage-dark);
+}
+
+.space-body h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.space-body p {
+    font-size: 0.96rem;
+}
+
+@media (max-width: 820px) {
+    .spaces-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .space-card--wide {
+        grid-template-columns: 1fr;
+    }
+
+    .space-card--wide .space-media img {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+}
+
+/* ==========================================================================
+   Apartat propi: El pati exterior amb safareig
+   ========================================================================== */
+
+.patio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.patio-gallery {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1rem;
+}
+
+.patio-gallery figure {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.patio-gallery img {
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    object-fit: cover;
+}
+
+.patio-highlights {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+.patio-highlight {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 1.1rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+.patio-highlight strong {
+    display: block;
+    color: var(--ink-primary);
+    margin-bottom: 0.15rem;
+}
+
+@media (max-width: 880px) {
+    .patio-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .patio-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .patio-gallery img {
+        min-height: 220px;
+    }
+
+    .patio-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Equipament, connectivitat i condicions
+   ========================================================================== */
+
+.conditions-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.spec-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.spec-panel h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1.1rem;
+}
+
+.spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.spec-item {
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.spec-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.spec-item strong {
+    display: block;
+    color: var(--ink-primary);
+    font-size: 0.98rem;
+    margin-bottom: 0.2rem;
+}
+
+.spec-item span {
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+}
+
+.terms-card {
+    background-color: var(--ink-primary);
+    color: var(--ink-on-dark);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.terms-card h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.terms-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.terms-row {
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.terms-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.terms-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--brand-mint);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.terms-value {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.terms-sub {
+    display: block;
+    font-size: 0.9rem;
+    color: rgba(244, 242, 236, 0.8);
+    margin-top: 0.2rem;
+}
+
+.terms-note {
+    margin-top: 1.35rem;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    color: rgba(244, 242, 236, 0.9);
+}
+
+@media (max-width: 860px) {
+    .conditions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Plànol i galeria fotogràfica
+   ========================================================================== */
+
+.plan-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 2.5rem;
+}
+
+.plan-frame {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid var(--border-subtle);
+}
+
+.plan-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.plan-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.gallery-item {
+    margin: 0;
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--bg-warm);
+    border: 1px solid var(--border-subtle);
+}
+
+.gallery-item button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    text-align: left;
+}
+
+.gallery-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.03);
+}
+
+.gallery-item figcaption {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background-color: var(--bg-surface);
+}
+
+.gallery-footer {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.6rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-warm);
+}
+
+@media (max-width: 820px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Contacte i visites
+   ========================================================================== */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.contact-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 2.25rem;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.75rem 0;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-page);
+    text-decoration: none;
+    color: var(--ink-primary);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+    border-color: var(--brand-sage);
+    background-color: var(--bg-sage-soft);
+}
+
+.contact-link small {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+}
+
+.contact-link strong {
+    font-size: 1.03rem;
+    color: var(--ink-primary);
+}
+
+.contact-arrow {
+    font-size: 1.1rem;
+    color: var(--brand-sage-dark);
+    font-weight: 700;
+}
+
+.map-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-card iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+    flex: 1;
+}
+
+.map-caption {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 860px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Peu de pàgina
+   ========================================================================== */
+
+.site-footer {
+    background-color: var(--bg-footer);
+    color: var(--ink-on-dark);
+    padding: 3rem 0;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-brand img {
+    width: 30px;
+    height: 30px;
+}
+
+.footer-brand span {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+}
+
+.footer-meta {
+    font-size: 0.9rem;
+    color: rgba(244, 242, 236, 0.76);
+}
+
+.footer-meta a {
+    color: var(--brand-mint);
+}
+
+/* ==========================================================================
+   Lightbox modal per a fotos i plànol
+   ========================================================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(20, 23, 21, 0.88);
+    backdrop-filter: blur(4px);
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox-dialog {
+    position: relative;
+    max-width: min(1040px, 100%);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.lightbox-dialog img {
+    max-height: 80vh;
+    width: auto;
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-caption {
+    color: #f4f2ec;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 1.15rem;
+    right: 1.25rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(31, 36, 33, 0.75);
+    color: #ffffff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+    background: var(--brand-sage-dark);
+}
+
+/* ==========================================================================
+   Format Dossier PDF (@media print)
+   ========================================================================== */
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 13mm 14mm 14mm 14mm;
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        transition: none !important;
+    }
+
+    html {
+        font-size: 13px;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: var(--ink-primary);
+        line-height: 1.5;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .site-header,
+    .no-print,
+    .nav-toggle,
+    .lightbox,
+    .hero-caption a,
+    .plan-bar .btn-group {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .print-only-inline {
+        display: inline !important;
+    }
+
+    /* Capçalera editorial del dossier */
+    .print-dossier-header {
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.15rem;
+        border-bottom: 1.5px solid var(--brand-mint);
+    }
+
+    .print-dossier-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .print-dossier-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .print-dossier-brand strong {
+        display: block;
+        font-size: 1rem;
+        color: var(--ink-primary);
+        line-height: 1.15;
+    }
+
+    .print-dossier-brand span {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--ink-secondary);
+    }
+
+    .print-dossier-meta {
+        text-align: right;
+        font-size: 0.8rem;
+        color: var(--ink-secondary);
+    }
+
+    .print-dossier-meta span {
+        display: block;
+    }
+
+    /* Espaiat compacte per a A4 */
+    .hero {
+        padding: 0.35rem 0 1.4rem;
+    }
+
+    .section {
+        padding: 1.35rem 0;
+    }
+
+    .section--warm,
+    .section--surface {
+        background-color: #faf8f4 !important;
+        padding: 1.25rem 1rem;
+        border-radius: var(--radius-md);
+    }
+
+    .section-header {
+        margin-bottom: 1rem;
+        max-width: 100%;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .section-header h2 {
+        font-size: 1.45rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .section-lead {
+        font-size: 0.95rem;
+    }
+
+    .eyebrow {
+        margin-bottom: 0.35rem;
+        font-size: 0.72rem;
+    }
+
+    h1, h2, h3, h4 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    /* Mantenir graelles multi-columna en impressió A4 */
+    .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr !important;
+        gap: 1.35rem !important;
+        align-items: center;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .hero-lead {
+        font-size: 0.96rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.65rem !important;
+        margin-top: 0.85rem;
+        padding-top: 0.75rem;
+    }
+
+    .hero-fact-value {
+        font-size: 0.92rem;
+    }
+
+    .hero-photo img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .story-layout {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.35rem !important;
+    }
+
+    .timeline {
+        gap: 0.85rem;
+        padding-left: 1.15rem;
+    }
+
+    .timeline-step {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .timeline-step::before {
+        left: calc(-1.15rem - 7px);
+    }
+
+    .story-prose p {
+        font-size: 0.92rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .story-note {
+        margin-top: 0.8rem;
+        padding: 0.85rem 1rem;
+        font-size: 0.86rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.8rem !important;
+        margin-bottom: 0.9rem;
+    }
+
+    .value-card,
+    .manifesto-col {
+        padding: 0.95rem 1rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .value-card h3,
+    .manifesto-col h3 {
+        font-size: 0.98rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .value-card p,
+    .manifesto-list li {
+        font-size: 0.86rem;
+    }
+
+    .manifesto-box {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.8rem !important;
+    }
+
+    /* Salts de pàgina nets entre blocs principals del dossier */
+    #espais {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .spaces-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.85rem !important;
+    }
+
+    .space-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .space-media img {
+        aspect-ratio: 16 / 9;
+        max-height: 155px;
+    }
+
+    .space-card--wide {
+        grid-column: 1 / -1 !important;
+        grid-template-columns: 0.9fr 1.1fr !important;
+    }
+
+    .space-card--wide .space-media img {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+        max-height: 155px;
+    }
+
+    .space-body {
+        padding: 0.85rem 1rem;
+    }
+
+    .space-body h3 {
+        font-size: 1.02rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .space-body p {
+        font-size: 0.86rem;
+    }
+
+    .patio-grid {
+        grid-template-columns: 1fr 1.05fr !important;
+        gap: 1.25rem !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .patio-gallery {
+        grid-template-columns: 1.15fr 0.85fr !important;
+        gap: 0.65rem !important;
+    }
+
+    .patio-gallery img {
+        min-height: 185px;
+        max-height: 225px;
+    }
+
+    .patio-highlights {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.65rem !important;
+        margin-top: 0.85rem;
+    }
+
+    .patio-highlight {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.84rem;
+    }
+
+    .conditions-grid {
+        grid-template-columns: 1.1fr 0.9fr !important;
+        gap: 1rem !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .spec-panel,
+    .terms-card {
+        padding: 1.15rem 1.25rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .spec-list,
+    .terms-rows {
+        gap: 0.65rem;
+    }
+
+    .spec-item,
+    .terms-row {
+        padding-bottom: 0.6rem;
+    }
+
+    .terms-note {
+        margin-top: 0.85rem;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.82rem;
+    }
+
+    #galeria {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    .plan-card {
+        padding: 0.85rem;
+        margin-bottom: 1rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .plan-bar {
+        margin-top: 0.55rem;
+        font-size: 0.84rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 0.65rem !important;
+    }
+
+    .gallery-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .gallery-item figcaption {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    .gallery-footer {
+        margin-top: 0.85rem;
+        padding: 0.8rem 1rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1.1fr 0.9fr !important;
+        gap: 1rem !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .contact-card,
+    .print-location-card {
+        padding: 1.2rem 1.35rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .contact-channels {
+        margin: 0.9rem 0;
+        gap: 0.55rem;
+    }
+
+    .contact-link {
+        padding: 0.65rem 0.85rem;
+    }
+
+    .contact-arrow {
+        display: none;
+    }
+
+    .print-location-card h3 {
+        font-size: 1.08rem;
+        margin-bottom: 0.55rem;
+    }
+
+    .print-location-card p {
+        font-size: 0.88rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .print-location-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: 0.86rem;
+        color: var(--ink-secondary);
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--border-subtle);
+    }
+
+    .print-location-list strong {
+        color: var(--ink-primary);
+    }
+
+    .site-footer {
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius-md);
+        margin-top: 0.75rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

@@ -8,7 +8,8 @@ Aquest repositori conté el codi font i els recursos de la pàgina web de Sirade
 ## Estructura del projecte
 - **index.html, firma.html, sprite.html**: Arxius principals HTML.
 - **assets/**: Recursos estàtics com CSS, JS, imatges i tipografies.
-- **cal/, cam/, tarifes/**: Subllocs o seccions independents amb el seu propi `index.html`.
+- **cal/, cam/, relleu/, tarifes/**: Subllocs o seccions independents amb el seu propi `index.html`.
+- **relleu/**: Pàgina informativa del relleu i traspàs del projecte Sira10 al carrer Verdi, 85 (vegeu [relleu/README.md](relleu/README.md)).
 - **fotos/**: Galeria d’imatges i administració.
 - **wordpress/**: Instal·lació de WordPress (si escau).
 
