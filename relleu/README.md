@@ -113,7 +113,7 @@ Fins ara ho hem portat des d'una entitat sense ànim de lucre apostant pel **com
 * Despatxos a l'altell (inclòs un de 4 places disponible) i sala diàfana per a tallers i activitats.
 * Mobles a mida, projector, micròfons, impressores, nevera, router per espai i accés amb claus RFID.
 
-📄 **Lloguer:** 1.300 €/mes (negociables) | **Contracte:** 10 anys.
+📄 **Lloguer:** 1.300 €/mes (negociables) | **Traspàs:** a consultar.
 
 📩 Si tens ganes d'impulsar un projecte amb ànima de barri, escriu-nos per venir a veure'l!
 ```

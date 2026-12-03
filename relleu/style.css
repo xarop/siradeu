@@ -80,7 +80,10 @@ a:hover {
     color: var(--ink-primary);
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
     margin: 0;
     color: var(--ink-primary);
     font-weight: 700;
@@ -423,7 +426,7 @@ ul {
 
 .hero-facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-top: 2.25rem;
     padding-top: 1.75rem;
@@ -460,7 +463,7 @@ ul {
 
 .hero-photo img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    /* aspect-ratio: 4 / 3; */
     object-fit: cover;
 }
 
@@ -1409,7 +1412,10 @@ ul {
         font-size: 0.72rem;
     }
 
-    h1, h2, h3, h4 {
+    h1,
+    h2,
+    h3,
+    h4 {
         break-after: avoid;
         page-break-after: avoid;
     }

@@ -28,7 +28,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./
-          server-dir: /web/sira10/
+          server-dir: /
           # El fitxer d'estat es desa DINS el checkout, mai amb un camí
           # `../`: `state-name` es concatena textualmente i un `../` permetria
           # escriure fora del directori de treball. Com que el fitxer està a
