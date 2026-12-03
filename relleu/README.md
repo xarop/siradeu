@@ -8,8 +8,8 @@ Explicar la història i els valors del projecte **Sira10**, presentar els ~140 m
 
 ## Fitxers de la secció
 
-- `index.html`: estructura semàntica completa en català amb seccions de proposta de relleu, història (`Sira9` -> `2020` -> `Sira10`), valors, distribució d'espais, apartat propi del pati exterior amb safareig, equipament i condicions, plànol i galeria amb lightbox, i contacte directe per concertar visita.
-- `style.css`: full d'estils propi, sense dependències pesades, amb la paleta orgànica i càlida de `siradeu.com` (`Nunito`, verd sàlvia/menta `#56CCA1` / `#236E53` i tons pedra/crema).
+- `index.html`: estructura semàntica completa en català amb seccions de proposta de relleu, història (`Sira9` -> `2020` -> `Sira10`), valors, distribució d'espais, apartat propi del pati exterior amb safareig, equipament i condicions, plànol i galeria amb lightbox, contacte directe per concertar visita i botó per imprimir/exportar com a dossier en PDF.
+- `style.css`: full d'estils propi, sense dependències pesades, amb la paleta orgànica i càlida de `siradeu.com` (`Nunito`, verd sàlvia/menta `#56CCA1` / `#236E53` i tons pedra/crema) i regles `@media print` optimitzades per generar un dossier en format A4.
 - `README.md`: documentació de la secció i còpia íntegra del prompt original.
 
 ## Recursos referenciats
