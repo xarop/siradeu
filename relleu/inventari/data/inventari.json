@@ -391,5 +391,18 @@
         "condicio": "acceptable",
         "observacions": "Estimació orientativa per a 2 unitats similars. Confirmar el model del segon router, funcionament, fonts d'alimentació i accessoris.",
         "data_afegit": "2026-12-05 11:08:07"
+    },
+    {
+        "id": 31,
+        "nom": "Taula de ping-pong de mida reglamentària",
+        "categoria": "mobles",
+        "descripcio": "Taula de mida reglamentària, separable en dues meitats iguals i útil per a activitats diverses.",
+        "foto": "fotos/taula-ping-pong.png",
+        "preu_original": 300,
+        "preu_suggerit": 150,
+        "estat": "disponible",
+        "condicio": "acceptable",
+        "observacions": "Amb xarxa i raquetes.",
+        "data_afegit": "2026-12-05 23:30:47"
     }
 ]
