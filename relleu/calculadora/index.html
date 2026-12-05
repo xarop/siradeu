@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ca">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora d'ingressos mensuals · Relleu Sira10</title>
+    <meta name="description"
+        content="Calcula ingressos mensuals orientatius del local Sira10 segons els preus i l'ocupació dels espais.">
+    <link rel="shortcut icon" href="../../assets/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a class="brand" href="../index.html#inici" aria-label="Sira10 Relleu, inici">
+                <img src="../../assets/images/logo-2.svg" alt="Logotip de Sira10" width="34" height="34">
+                <span class="brand-wordmark">Sira<sup>10</sup> <span class="brand-tag">Relleu</span></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
+                aria-label="Obre el menú de navegació">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" />
+                </svg>
+            </button>
+            <nav id="nav-menu" class="nav-links" aria-label="Navegació principal">
+                <a href="../index.html#historia">Història</a>
+                <a href="../index.html#valors">Valors</a>
+                <a href="../index.html#espais">Espais</a>
+                <a href="../index.html#pati">El pati</a>
+                <a href="../index.html#condicions">Equipament i condicions</a>
+                <a href="../inventari/">Inventari</a>
+                <a href="../index.html#galeria">Plànol i fotos</a>
+            </nav>
+            <a class="nav-cta" href="../index.html#contacte">Concertar visita</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero income-hero">
+            <div class="container">
+                <span class="eyebrow">Escenari orientatiu · Relleu de Sira10</span>
+                <h1 class="hero-title">Calculadora d'ingressos <span>mensuals</span></h1>
+                <p class="hero-lead">
+                    Ajusta els preus i l'ocupació per estimar els ingressos bruts dels diferents espais i activitats.
+                </p>
+            </div>
+        </section>
+
+        <section class="section section--surface income-section" aria-labelledby="calculadora-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Espais i activitats</span>
+                    <h2 id="calculadora-title">Defineix el teu escenari</h2>
+                    <p class="section-lead">
+                        Les capacitats corresponen a la distribució actual del local. Modifica els preus i l'ocupació
+                        estimada; la suma s'actualitza automàticament.
+                    </p>
+                </div>
+
+                <div class="income-cards">
+                    <article class="income-card" data-income-row data-category="botiga" data-capacity="1">
+                        <div class="income-card-heading">
+                            <span class="income-category">Botiga</span>
+                            <h3>Botiga a peu de carrer</h3>
+                            <p>1 espai per a lloguer permanent o pop-ups.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / mes)</span>
+                                <input type="number" min="0" step="1" value="550" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>550 €</strong></p>
+                    </article>
+
+                    <article class="income-card" data-income-row data-category="coworking" data-capacity="10">
+                        <div class="income-card-heading">
+                            <span class="income-category">Coworking</span>
+                            <h3>Places de coworking</h3>
+                            <p>10 places disponibles, amb mobiliari adaptable a altres activitats.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / plaça / mes)</span>
+                                <input type="number" min="0" step="1" value="100" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>1.000 €</strong></p>
+                    </article>
+
+                    <article class="income-card" data-income-row data-category="despatxos" data-capacity="1">
+                        <div class="income-card-heading">
+                            <span class="income-category">Despatxos</span>
+                            <h3>Despatx privat · 4–6 places</h3>
+                            <p>1 despatx privat per a un equip de 4 a 6 persones.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / mes)</span>
+                                <input type="number" min="0" step="1" value="550" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>550 €</strong></p>
+                    </article>
+
+                    <article class="income-card" data-income-row data-category="despatxos" data-capacity="1">
+                        <div class="income-card-heading">
+                            <span class="income-category">Despatxos</span>
+                            <h3>Despatx privat · 2 places</h3>
+                            <p>1 despatx privat per a dues persones.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / mes)</span>
+                                <input type="number" min="0" step="1" value="300" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>300 €</strong></p>
+                    </article>
+
+                    <article class="income-card" data-income-row data-category="despatxos" data-capacity="1">
+                        <div class="income-card-heading">
+                            <span class="income-category">Despatxos</span>
+                            <h3>Despatx privat · 1 plaça</h3>
+                            <p>1 despatx privat individual.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / mes)</span>
+                                <input type="number" min="0" step="1" value="200" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>200 €</strong></p>
+                    </article>
+
+                    <article class="income-card" data-income-row data-category="tallers" data-period="weekly">
+                        <div class="income-card-heading">
+                            <span class="income-category">Tallers</span>
+                            <h3>Sala de tallers</h3>
+                            <p>Fins a 20 persones; es pot preparar amb taules o sense.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Tallers per setmana</span>
+                                <input type="number" min="0" step="1" value="5" data-units>
+                            </label>
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / taller)</span>
+                                <input type="number" min="0" step="1" value="25" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>550 €</strong></p>
+                    </article>
+
+                    <article class="income-card" data-income-row data-category="altres" data-period="monthly">
+                        <div class="income-card-heading">
+                            <span class="income-category">Altres activitats</span>
+                            <h3>Activitats puntuals</h3>
+                            <p>Altres usos de l'espai, com ara markets o esdeveniments.</p>
+                        </div>
+                        <div class="income-controls">
+                            <label class="income-field">
+                                <span>Activitats al mes</span>
+                                <input type="number" min="0" step="1" value="1" data-units>
+                            </label>
+                            <label class="income-field">
+                                <span>Ocupació (%)</span>
+                                <input type="number" min="0" max="100" step="5" value="100" data-occupancy>
+                            </label>
+                            <label class="income-field">
+                                <span>Preu (€ / activitat)</span>
+                                <input type="number" min="0" step="1" value="250" data-price>
+                            </label>
+                        </div>
+                        <p class="income-row-total">Estimació mensual <strong data-row-total>250 €</strong></p>
+                    </article>
+                </div>
+
+                <aside class="income-summary" aria-label="Resum d'ingressos mensuals">
+                    <div class="income-total-card">
+                        <span>Total mensual estimat</span>
+                        <strong data-grand-total aria-live="polite">3.400 €</strong>
+                        <small>Ingressos bruts orientatius</small>
+                    </div>
+                    <dl class="income-category-totals">
+                        <div><dt>Botiga</dt><dd data-category-total="botiga">550 €</dd></div>
+                        <div><dt>Coworking</dt><dd data-category-total="coworking">1.000 €</dd></div>
+                        <div><dt>Despatxos</dt><dd data-category-total="despatxos">1.050 €</dd></div>
+                        <div><dt>Tallers</dt><dd data-category-total="tallers">550 €</dd></div>
+                        <div><dt>Altres activitats</dt><dd data-category-total="altres">250 €</dd></div>
+                    </dl>
+                </aside>
+
+                <p class="income-disclaimer">
+                    Càlcul orientatiu, abans de despeses i impostos. Per als tallers es considera una mitjana de 4,4
+                    setmanes per mes; les ocupacions i els preus són editables i no constitueixen una previsió
+                    garantida.
+                </p>
+                <a class="btn btn--outline income-back-link" href="../index.html#espais">Tornar als espais</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand"><span>Sira10 · Relleu</span></div>
+            <div class="footer-meta">Carrer de Verdi, 85 · Vila de Gràcia, Barcelona ·
+                <a href="https://siradeu.com/">siradeu.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const currencyFormat = new Intl.NumberFormat('ca-ES', {
+            style: 'currency',
+            currency: 'EUR',
+            maximumFractionDigits: 0
+        });
+        const rows = [...document.querySelectorAll('[data-income-row]')];
+
+        function numericValue(input) {
+            const value = Number.parseFloat(input.value);
+            return Number.isFinite(value) ? Math.max(0, value) : 0;
+        }
+
+        function updateIncomeTotals() {
+            const categoryTotals = new Map();
+            let grandTotal = 0;
+
+            for (const row of rows) {
+                const capacity = Number(row.dataset.capacity || 0);
+                const unitsInput = row.querySelector('[data-units]');
+                const units = unitsInput ? numericValue(unitsInput) : capacity;
+                const occupancy = Math.min(100, numericValue(row.querySelector('[data-occupancy]'))) / 100;
+                const price = numericValue(row.querySelector('[data-price]'));
+                const monthlyFactor = row.dataset.period === 'weekly' ? 4.4 : 1;
+                const monthlyTotal = units * occupancy * price * monthlyFactor;
+
+                row.querySelector('[data-row-total]').textContent = currencyFormat.format(monthlyTotal);
+                grandTotal += monthlyTotal;
+
+                const category = row.dataset.category;
+                categoryTotals.set(category, (categoryTotals.get(category) || 0) + monthlyTotal);
+            }
+
+            document.querySelector('[data-grand-total]').textContent = currencyFormat.format(grandTotal);
+            for (const [category, total] of categoryTotals) {
+                const output = document.querySelector(`[data-category-total="${category}"]`);
+                if (output) output.textContent = currencyFormat.format(total);
+            }
+        }
+
+        for (const input of document.querySelectorAll('.income-controls input')) {
+            input.addEventListener('input', updateIncomeTotals);
+        }
+        updateIncomeTotals();
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', String(!isOpen));
+                navMenu.classList.toggle('is-open', !isOpen);
+            });
+        }
+    </script>
+</body>
+
+</html>
