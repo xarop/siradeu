@@ -966,6 +966,17 @@ ul {
     margin-bottom: 0.35rem;
 }
 
+.story-image {
+    margin: 0 0 1.15rem;
+}
+
+.story-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+}
+
 .story-prose p {
     font-size: 1.04rem;
     margin-bottom: 1.15rem;
