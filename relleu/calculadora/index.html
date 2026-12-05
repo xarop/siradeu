@@ -29,15 +29,20 @@
                 </svg>
             </button>
             <nav id="nav-menu" class="nav-links" aria-label="Navegació principal">
+                <a href="../index.html#inici">Inici</a>
                 <a href="../index.html#historia">Història</a>
+                <a href="../index.html#presencia">Presència</a>
+                <a href="../index.html#comunitat">Comunitat</a>
                 <a href="../index.html#valors">Valors</a>
                 <a href="../index.html#espais">Espais</a>
-                <a href="../index.html#pati">El pati</a>
-                <a href="../index.html#condicions">Equipament i condicions</a>
+                <a href="../index.html#pati">Pati</a>
+                <a href="../index.html#condicions">Condicions</a>
+                <a href="../index.html#galeria">Fotos</a>
+                <a href="./" aria-current="page">Calculadora</a>
                 <a href="../inventari/">Inventari</a>
-                <a href="../index.html#galeria">Plànol i fotos</a>
+                <a href="../index.html#contacte">Contacte</a>
             </nav>
-            <a class="nav-cta" href="../index.html#contacte">Concertar visita</a>
+            <a class="nav-cta" href="../index.html#contacte">Concertar Visita</a>
         </div>
     </header>
 
@@ -231,11 +236,17 @@
         </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer no-print">
         <div class="container footer-inner">
-            <div class="footer-brand"><span>Sira10 · Relleu</span></div>
-            <div class="footer-meta">Carrer de Verdi, 85 · Vila de Gràcia, Barcelona ·
-                <a href="https://siradeu.com/">siradeu.com</a>
+            <div class="footer-brand">
+                <img src="../../assets/images/logo.svg" alt="" width="30" height="30" aria-hidden="true">
+                <span>Sira10 · Relleu al barri</span>
+            </div>
+            <div class="footer-meta">
+                Carrer de Verdi, 85 · Vila de Gràcia, Barcelona ·
+                <a href="https://siradeu.com/">siradeu.com</a> ·
+                <a href="https://siradeu.com/fotos/">Galeria de fotos</a> ·
+                Desenvolupat per <a href="https://xarop.com/">xarop.com</a>
             </div>
         </div>
     </footer>
@@ -292,6 +303,12 @@
                 const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
                 navToggle.setAttribute('aria-expanded', String(!isOpen));
                 navMenu.classList.toggle('is-open', !isOpen);
+            });
+            navMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('is-open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
             });
         }
     </script>

@@ -404,15 +404,20 @@ function htmlE($s): string
                 </svg>
             </button>
             <nav id="nav-menu" class="nav-links" aria-label="Navegació principal">
+                <a href="../index.html#inici">Inici</a>
                 <a href="../index.html#historia">Història</a>
+                <a href="../index.html#presencia">Presència</a>
+                <a href="../index.html#comunitat">Comunitat</a>
                 <a href="../index.html#valors">Valors</a>
                 <a href="../index.html#espais">Espais</a>
-                <a href="../index.html#pati">El pati</a>
-                <a href="../index.html#condicions">Equipament i condicions</a>
+                <a href="../index.html#pati">Pati</a>
+                <a href="../index.html#condicions">Condicions</a>
+                <a href="../index.html#galeria">Fotos</a>
+                <a href="../calculadora/">Calculadora</a>
                 <a href="./" aria-current="page">Inventari</a>
-                <a href="../index.html#galeria">Plànol i fotos</a>
+                <a href="../index.html#contacte">Contacte</a>
             </nav>
-            <a class="nav-cta" href="../index.html#contacte">Concertar visita</a>
+            <a class="nav-cta" href="../index.html#contacte">Concertar Visita</a>
         </div>
     </header>
 
@@ -696,11 +701,14 @@ function htmlE($s): string
     <footer class="site-footer no-print">
         <div class="container footer-inner">
             <div class="footer-brand">
-                <span>Sira10 · Inventari de traspàs</span>
+                <img src="../../assets/images/logo.svg" alt="" width="30" height="30" aria-hidden="true">
+                <span>Sira10 · Relleu al barri</span>
             </div>
             <div class="footer-meta">
-                Carrer de Verdi, 85 · Vila de Gràcia, Barcelona ·&nbsp;
-                <a href="https://siradeu.com/">siradeu.com</a>
+                Carrer de Verdi, 85 · Vila de Gràcia, Barcelona ·
+                <a href="https://siradeu.com/">siradeu.com</a> ·
+                <a href="https://siradeu.com/fotos/">Galeria de fotos</a> ·
+                Desenvolupat per <a href="https://xarop.com/">xarop.com</a>
             </div>
         </div>
     </footer>

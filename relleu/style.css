@@ -203,7 +203,8 @@ ul {
     color: var(--brand-sage-dark);
 }
 
-.nav-links a[aria-current="location"] {
+.nav-links a[aria-current="location"],
+.nav-links a[aria-current="page"] {
     color: var(--brand-sage-dark);
     font-weight: 800;
 }
@@ -241,7 +242,7 @@ ul {
     cursor: pointer;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1080px) {
     .nav-toggle {
         display: inline-flex;
     }
@@ -504,6 +505,236 @@ ul {
     .presence-card--featured,
     .presence-card--instagram {
         min-height: 11.5rem;
+    }
+}
+
+/* Carrusel de projectes i comunitat */
+
+.partner-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: none;
+}
+
+.partner-section-header > div:first-child {
+    max-width: 48rem;
+}
+
+.partner-carousel-controls {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.partner-carousel-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.partner-carousel-toggle span:first-child {
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.partner-section.is-ready .partner-carousel-toggle {
+    display: inline-flex;
+}
+
+.partner-carousel-toggle:hover,
+.partner-carousel-toggle:focus-visible {
+    color: var(--brand-sage-dark);
+}
+
+.partner-carousel {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+}
+
+.partner-track {
+    display: block;
+    overflow-x: auto;
+    padding: 0.3rem 1rem 1rem;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--brand-sage) var(--bg-warm);
+    scrollbar-width: thin;
+}
+
+.partner-group {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    padding-right: 1rem;
+}
+
+.partner-carousel.is-running .partner-track {
+    display: flex;
+    width: max-content;
+    overflow: visible;
+    animation: partner-marquee 70s linear infinite;
+    will-change: transform;
+}
+
+.partner-carousel:hover .partner-track,
+.partner-carousel:focus-within .partner-track,
+.partner-carousel.is-paused .partner-track {
+    animation-play-state: paused;
+}
+
+@keyframes partner-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.partner-track:focus-visible {
+    outline: 2px solid var(--brand-sage);
+    outline-offset: 3px;
+}
+
+.partner-card {
+    display: flex;
+    flex: 0 0 8.75rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 5.5rem;
+    padding: 0.25rem 0.5rem;
+    color: var(--ink-primary);
+    text-align: center;
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.partner-card:hover,
+.partner-card:focus-visible {
+    color: var(--brand-sage-dark);
+    transform: scale(1.04);
+}
+
+.partner-card:focus-visible {
+    outline: 2px solid var(--brand-sage);
+    outline-offset: 2px;
+}
+
+.partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 3.5rem;
+}
+
+.partner-logo img {
+    display: block;
+    width: auto;
+    max-width: 80%;
+    height: auto;
+    max-height: 2.8rem;
+    object-fit: contain;
+}
+
+.partner-logo--wordmark {
+    max-width: 100%;
+    color: var(--brand-sage-dark);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+@media (max-width: 700px) {
+    .partner-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .partner-carousel-controls {
+        align-self: flex-end;
+    }
+
+    .partner-card {
+        flex-basis: 8.25rem;
+    }
+}
+
+@media print {
+    .partner-carousel {
+        width: auto;
+        margin: 0;
+        overflow: visible;
+    }
+
+    .partner-carousel-controls {
+        display: none !important;
+    }
+
+    .partner-track {
+        display: block !important;
+        width: auto !important;
+        overflow: visible;
+        padding: 0;
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .partner-group {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: auto;
+        padding: 0;
+    }
+
+    .partner-group--duplicate {
+        display: none !important;
+    }
+
+    .partner-card {
+        flex: none;
+        min-height: 5rem;
+        padding: 0.3rem;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .partner-logo {
+        height: 2.5rem;
+    }
+
+    .partner-logo img {
+        max-height: 2.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .partner-carousel.is-running .partner-track {
+        animation: none;
+        overflow-x: auto;
+    }
+
+    .partner-carousel.is-running .partner-group--duplicate,
+    .partner-section.is-ready .partner-carousel-toggle {
+        display: none;
+    }
+
+    .partner-track {
+        scroll-behavior: auto;
     }
 }
 
