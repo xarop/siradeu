@@ -423,7 +423,7 @@ function htmlE($s): string
 
     <main class="inv-main">
     <section class="hero inv-hero">
-        <span class="eyebrow">Inventari de projecte · Vila de Gràcia</span>
+        <span class="eyebrow">Inventari de projecte · Relleu Sira10</span>
         <h1 class="hero-title">L'equipament de Sira10 <span>per preparar el traspàs</span></h1>
         <p class="hero-lead">Consulta i actualitza els articles, marca què s'inclou en el traspàs i afegeix els elements que falten. Les estimacions són orientatives.</p>
         <div class="btn-group inv-hero-actions">
