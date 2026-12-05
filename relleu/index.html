@@ -1084,7 +1084,9 @@
                 duplicateGroup.removeAttribute('id');
                 duplicateGroup.classList.add('partner-group--duplicate');
                 duplicateGroup.setAttribute('aria-hidden', 'true');
-                duplicateGroup.setAttribute('inert', '');
+                duplicateGroup.querySelectorAll('a').forEach(function (link) {
+                    link.setAttribute('tabindex', '-1');
+                });
                 partnerGroup.parentNode.appendChild(duplicateGroup);
                 partnerCarousel.classList.add('is-running');
                 partnerSection.classList.add('is-ready');
