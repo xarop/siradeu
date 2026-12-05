@@ -13,7 +13,7 @@ relleu/inventari/
 ├── README.md                      # Aquesta documentació
 ├── data/                          # Directori d'emmagatzematge
 │   └── inventari.json             # Dades dels ítems
-├── fotos/                         # Fotografies dels ítems (31 imatges; 7 pendents d'identificar)
+├── fotos/                         # Fotografies dels ítems (31 imatges)
 │   └── ...
 └── fotos/uploads/                 # Fotos pujades per l'usuari (es crea automàticament)
 ```
@@ -81,7 +81,7 @@ El valor de reposició i el preu de segona mà són orientatius. Cal revisar mar
 
 ## 📁 Pujada de fotografies
 
-- Hi ha 31 fotografies a `fotos/`: 24 de les fitxes inicials (les dues vistes de l'altaveu formen una sola fitxa) i 7 fotografies pendents d'identificar que s'importen automàticament en obrir l'inventari.
+- Hi ha 31 fotografies a `fotos/`: 24 de les fitxes inicials (les dues vistes de l'altaveu formen una sola fitxa) i 7 fotografies noves classificades en 6 fitxes d'equipament.
 - En editar un ítem, cada foto nova (JPG, PNG, WEBP o GIF) s'afegeix a la seva galeria.
 - Les fotos pujades es desen a `fotos/uploads/`.
 - Si es deixa una foto nova directament a `fotos/`, apareixerà com a «Article per identificar», sense valoració, perquè es completi manualment.

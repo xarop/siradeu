@@ -2403,16 +2403,77 @@ ul {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
-    padding: 1.15rem 1.4rem;
+    gap: 0.75rem;
+    margin-top: 0.65rem;
+}
+
+.spaces-calculator-cta p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.86rem;
+}
+
+.spaces-calculator-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--ink-secondary);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.spaces-calculator-link:hover,
+.spaces-calculator-link:focus-visible {
+    background: var(--bg-warm);
+    color: var(--ink-primary);
+}
+
+.space-capacity-table-wrap {
+    margin-top: 1rem;
+    overflow-x: auto;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     background: var(--bg-surface);
 }
 
-.spaces-calculator-cta p {
-    margin: 0;
+.space-capacity-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.space-capacity-table caption {
+    padding: 0.8rem 1rem;
+    color: var(--ink-primary);
+    font-weight: 800;
+    text-align: left;
+}
+
+.space-capacity-table th,
+.space-capacity-table td {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--border-subtle);
+    text-align: left;
+    vertical-align: top;
+}
+
+.space-capacity-table thead th {
+    background: var(--bg-warm);
+    color: var(--ink-secondary);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.space-capacity-table tbody th {
+    width: 28%;
+    color: var(--ink-primary);
+    font-weight: 800;
 }
 
 .income-hero {
@@ -2601,6 +2662,20 @@ ul {
     .spaces-calculator-cta {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .space-capacity-table {
+        font-size: 0.84rem;
+    }
+
+    .space-capacity-table th,
+    .space-capacity-table td {
+        padding: 0.6rem 0.7rem;
+    }
+
+    .space-capacity-table thead th:first-child,
+    .space-capacity-table tbody th {
+        width: 40%;
     }
 }
 
