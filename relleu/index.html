@@ -49,20 +49,23 @@
             </button>
 
             <nav id="nav-menu" class="nav-links" aria-label="Navegació principal">
+                <a href="#inici">Inici</a>
                 <a href="#historia">Història</a>
+                <a href="#presencia">Presència</a>
                 <a href="#valors">Valors</a>
                 <a href="#espais">Espais</a>
-                <a href="#pati">El pati</a>
-                <a href="#condicions">Equipament i condicions</a>
+                <a href="#pati">Pati</a>
+                <a href="#condicions">Condicions</a>
+                <a href="#galeria">Fotos</a>
                 <a href="inventari/">Inventari</a>
-                <a href="#galeria">Plànol i fotos</a>
+                <a href="#contacte">Contacte</a>
             </nav>
 
-            <a class="nav-cta" href="#contacte">Concertar visita</a>
+            <a class="nav-cta" href="#contacte">Concertar Visita</a>
         </div>
     </header>
 
-    <main id="inici">
+    <main>
 
         <!-- Capçalera exclusiva per a impressió / dossier PDF -->
         <div class="print-dossier-header print-only">
@@ -82,7 +85,7 @@
         </div>
 
         <!-- Capçalera / Proposta de relleu -->
-        <section class="hero">
+        <section id="inici" class="hero">
             <div class="container hero-grid">
                 <div>
                     <span class="eyebrow">Relleu de projecte · Vila de Gràcia</span>
@@ -211,6 +214,76 @@
                             d'ingressos ni despeses actuals. Reservem tots els números detallats per compartir-los amb
                             calma durant les visites i converses directes.
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Presència presencial i digital -->
+        <section id="presencia" class="section section--presence">
+            <div class="container">
+                <div class="presence-header">
+                    <div>
+                        <span class="eyebrow">Actius i comunitat</span>
+                        <h2>Sira10 ja compta amb una comunitat real i una presència digital consolidada</h2>
+                    </div>
+                    <p>
+                        Una base presencial fidel, una comunitat hiperlocal i actius digitals que poden continuar
+                        creixent amb el nou relleu.
+                    </p>
+                </div>
+
+                <div class="presence-grid">
+                    <article class="presence-card presence-card--featured">
+                        <div class="presence-brand">
+                            <span>Web</span>
+                            <strong>siradeu.com</strong>
+                        </div>
+                        <p>
+                            Domini propi i web corporativa amb historial de presència local i posicionament orgànic.
+                        </p>
+                    </article>
+
+                    <article class="presence-card">
+                        <strong class="presence-number">+133</strong>
+                        <h3>Clients recurrents</h3>
+                        <p>Coworkers i usuaris que han consolidat una relació continuada amb l'espai.</p>
+                    </article>
+
+                    <article class="presence-card">
+                        <strong class="presence-number">~2.500+</strong>
+                        <h3>Assistents acumulats</h3>
+                        <p>Persones que han passat per tallers, <em>markets</em>, <em>pop-ups</em> i activitats de barri.</p>
+                    </article>
+
+                    <article class="presence-card presence-card--instagram">
+                        <div class="presence-brand">
+                            <span>Instagram</span>
+                            <strong>@siradeu</strong>
+                        </div>
+                        <strong class="presence-number">~1.000</strong>
+                        <h3>Seguidors orgànics</h3>
+                        <p>Comunitat local i segmentada en públic creatiu i veïnal, sense inversió publicitària.</p>
+                    </article>
+                </div>
+
+                <div class="presence-channels" aria-label="Canals i plataformes de presència">
+                    <div>
+                        <span class="presence-channel-label">Històric digital</span>
+                        <strong>Publicacions actives a xarxes i newsletters</strong>
+                    </div>
+                    <div>
+                        <span class="presence-channel-label">Plataformes i portals</span>
+                        <strong>Idealista · OneCoworking · Spathios · GoPopup · SitandPlug · Eventbrite · Meetup · FemGràcia · SomEspai</strong>
+                    </div>
+                    <div>
+                        <span class="presence-channel-label">Visibilitat local</span>
+                        <a class="presence-rating" href="https://maps.app.goo.gl/ZBSaY4Aio4MrN2Qz6" target="_blank"
+                            rel="noopener">
+                            <span class="presence-stars" aria-label="5 estrelles sobre 5">★★★★★</span>
+                            <span>5 estrelles a Google Maps</span>
+                        </a>
+                        <strong>Xarxa comercial i comunitària de Gràcia</strong>
                     </div>
                 </div>
             </div>
@@ -771,6 +844,42 @@
                         toggle.setAttribute('aria-expanded', 'false');
                     });
                 });
+
+                const sectionLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
+                const observedSections = sectionLinks
+                    .map(function (link) {
+                        return document.getElementById(link.getAttribute('href').slice(1));
+                    })
+                    .filter(Boolean);
+
+                if ('IntersectionObserver' in window) {
+                    const sectionObserver = new IntersectionObserver(function (entries) {
+                        const visibleSection = entries
+                            .filter(function (entry) {
+                                return entry.isIntersecting;
+                            })
+                            .sort(function (a, b) {
+                                return a.boundingClientRect.top - b.boundingClientRect.top;
+                            })[0];
+
+                        if (!visibleSection) return;
+
+                        sectionLinks.forEach(function (link) {
+                            if (link.getAttribute('href') === '#' + visibleSection.target.id) {
+                                link.setAttribute('aria-current', 'location');
+                            } else {
+                                link.removeAttribute('aria-current');
+                            }
+                        });
+                    }, {
+                        rootMargin: '-5rem 0px -65% 0px',
+                        threshold: 0
+                    });
+
+                    observedSections.forEach(function (section) {
+                        sectionObserver.observe(section);
+                    });
+                }
             }
 
             const lightbox = document.getElementById('lightbox');
