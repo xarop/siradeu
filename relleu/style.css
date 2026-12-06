@@ -764,7 +764,6 @@ ul {
         page-break-inside: avoid;
     }
 
-    .contact-card .contact-channels,
     .contact-card .contact-address {
         display: none !important;
     }
