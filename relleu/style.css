@@ -203,6 +203,10 @@ ul {
     color: var(--brand-sage-dark);
 }
 
+.nav-links .nav-cta {
+    display: none;
+}
+
 .nav-links a[aria-current="location"],
 .nav-links a[aria-current="page"] {
     color: var(--brand-sage-dark);
@@ -273,6 +277,18 @@ ul {
     .nav-links a {
         width: 100%;
         padding: 0.5rem 0;
+    }
+
+    .nav-links .nav-cta {
+        display: inline-flex;
+        justify-content: center;
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 0.7rem 1rem;
+        border-radius: var(--radius-sm);
+        background-color: var(--brand-sage-dark);
+        color: #fff;
+        font-weight: 800;
     }
 }
 
@@ -1786,7 +1802,7 @@ ul {
     .print-dossier-header-inner {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 1rem;
     }
 
@@ -1809,14 +1825,53 @@ ul {
         color: var(--ink-secondary);
     }
 
-    .print-dossier-meta {
-        text-align: right;
-        font-size: 0.8rem;
-        color: var(--ink-secondary);
+    .inventory-print-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.15rem;
+        border-bottom: 1.5px solid var(--brand-mint);
     }
 
-    .print-dossier-meta span {
+    .print-contact-qr,
+    .inventory-print-contact {
+        display: flex !important;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--border-subtle);
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .print-contact-qr img,
+    .inventory-print-contact img {
         display: block;
+        width: 72px;
+        height: 72px;
+        flex: 0 0 72px;
+    }
+
+    .print-contact-qr strong,
+    .print-contact-qr span {
+        display: block;
+    }
+
+    .inventory-print-contact {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .inventory-print-contact h2 {
+        font-size: 1.05rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .inventory-print-contact p {
+        margin-bottom: 0.3rem;
     }
 
     /* Espaiat compacte per a A4 */

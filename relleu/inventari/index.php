@@ -416,10 +416,21 @@ function htmlE($s): string
                 <a href="../calculadora/">Calculadora</a>
                 <a href="./" aria-current="page">Inventari</a>
                 <a href="../index.html#contacte">Contacte</a>
+                <a class="nav-cta" href="../index.html#contacte">Concertar visita</a>
             </nav>
             <a class="nav-cta" href="../index.html#contacte">Concertar Visita</a>
         </div>
     </header>
+
+    <div class="container print-only inventory-print-header">
+        <div class="print-dossier-brand">
+            <img src="../../assets/images/logo-2.svg" alt="" width="28" height="28">
+            <div>
+                <strong>Sira10 · Inventari del dossier de relleu</strong>
+                <span>Carrer de Verdi, 85 · Vila de Gràcia, Barcelona</span>
+            </div>
+        </div>
+    </div>
 
     <main class="inv-main">
     <section class="hero inv-hero">
@@ -688,6 +699,15 @@ function htmlE($s): string
             <?php endforeach; ?>
         </div>
         <?php endif; ?>
+    </section>
+    <section class="inventory-print-contact print-only">
+        <div>
+            <h2>Contacte i inventari en línia</h2>
+            <p>Per a visites i consultes: siradeu@gmail.com · +34 622 664 278</p>
+            <p>Carrer de Verdi, 85 · 08012 Vila de Gràcia, Barcelona</p>
+            <strong>siradeu.com/relleu/inventari</strong>
+        </div>
+        <img src="../qr-inventari.png" alt="Codi QR per obrir l'inventari en línia" width="72" height="72">
     </section>
     </main>
     <div class="inv-lightbox" id="invLightbox" role="dialog" aria-modal="true" aria-labelledby="invLightboxCaption">
