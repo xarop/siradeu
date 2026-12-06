@@ -415,7 +415,6 @@ function htmlE($s): string
                 <a href="../index.html#galeria">Fotos</a>
                 <a href="../calculadora/">Calculadora</a>
                 <a href="./" aria-current="page">Inventari</a>
-                <a href="../index.html#contacte">Contacte</a>
                 <a class="nav-cta" href="../index.html#contacte">Concertar visita</a>
             </nav>
         </div>

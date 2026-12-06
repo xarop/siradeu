@@ -215,6 +215,12 @@ ul {
     color: #fff;
 }
 
+@media (min-width: 1081px) {
+    .nav-links {
+        transform: translateY(2px);
+    }
+}
+
 .nav-links a[aria-current="location"],
 .nav-links a[aria-current="page"] {
     color: var(--brand-sage-dark);
@@ -238,6 +244,16 @@ ul {
 
 .nav-cta:hover,
 .nav-cta:focus-visible {
+    background-color: var(--ink-primary);
+    color: #fff;
+}
+
+.nav-cta:visited {
+    color: #fff;
+}
+
+.nav-cta:visited:hover,
+.nav-cta:visited:focus-visible {
     background-color: var(--ink-primary);
     color: #fff;
 }
