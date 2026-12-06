@@ -407,15 +407,16 @@
     },
     {
         "id": 32,
-        "nom": "Mobiliari a mida i instal·lacions fixes",
+        "nom": "Reforma integral i elements fixos del local",
         "categoria": "mobles",
-        "descripcio": "Conjunt de mobiliari incorporat i fet a mida, instal·lacions elèctriques, aigua i de cablejat de xarxa, termo d'aigua calenta, magatzem i altres elements fixos del local.",
+        "descripcio": "Reforma realitzada fa 6 anys: lavabo nou, tancaments, terres, cuina nova, instal·lacions renovades i reforç estructural. Inclou també mobiliari incorporat i fet a mida, instal·lacions elèctriques i de xarxa, termo d'aigua calenta, magatzem i altres elements fixos.",
         "foto": "../../fotos/planol.jpg",
-        "preu_original": 7500,
-        "preu_suggerit": 2500,
+        "preu_original": 30000,
+        "preu_suggerit": 7500,
         "estat": "disponible",
         "condicio": "acceptable",
-        "observacions": "Valoració orientativa del conjunt dels elements fixos.",
-        "data_afegit": "2026-12-05 23:53:26"
+        "observacions": "Reforma feta fa 6 anys. Cost d'origen indicat: 30.000 €. Valor actual orientatiu: 7.500 €.",
+        "data_afegit": "2026-12-05 23:53:26",
+        "data_modificacio": "2026-12-06 09:58:50"
     }
 ]
