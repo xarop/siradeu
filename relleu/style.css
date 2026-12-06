@@ -205,6 +205,14 @@ ul {
 
 .nav-links .nav-cta {
     display: inline-flex;
+    background-color: var(--brand-sage-dark);
+    color: #fff;
+}
+
+.nav-links .nav-cta:hover,
+.nav-links .nav-cta:focus-visible {
+    background-color: var(--ink-primary);
+    color: #fff;
 }
 
 .nav-links a[aria-current="location"],
@@ -225,11 +233,12 @@ ul {
     font-weight: 700;
     text-decoration: none;
     flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-cta:hover,
 .nav-cta:focus-visible {
-    background-color: var(--brand-sage-dark);
+    background-color: var(--ink-primary);
     color: #fff;
 }
 
