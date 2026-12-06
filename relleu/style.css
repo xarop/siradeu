@@ -258,6 +258,11 @@ ul {
     color: #fff;
 }
 
+.nav-cta-label {
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+}
+
 .nav-toggle {
     display: none;
     align-items: center;
