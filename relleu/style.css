@@ -729,6 +729,11 @@ ul {
         page-break-inside: avoid;
     }
 
+    .contact-card .contact-channels,
+    .contact-card .contact-address {
+        display: none !important;
+    }
+
     .partner-logo {
         height: 2.5rem;
     }
@@ -1858,6 +1863,16 @@ ul {
     .print-contact-qr strong,
     .print-contact-qr span {
         display: block;
+    }
+
+    .print-contact-qr {
+        font-size: 0.82rem;
+        line-height: 1.45;
+    }
+
+    .print-contact-qr strong {
+        margin-bottom: 0.25rem;
+        color: var(--ink-primary);
     }
 
     .inventory-print-contact {
