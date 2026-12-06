@@ -418,7 +418,6 @@ function htmlE($s): string
                 <a href="../index.html#contacte">Contacte</a>
                 <a class="nav-cta" href="../index.html#contacte">Concertar visita</a>
             </nav>
-            <a class="nav-cta" href="../index.html#contacte">Concertar Visita</a>
         </div>
     </header>
 

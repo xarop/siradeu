@@ -204,7 +204,7 @@ ul {
 }
 
 .nav-links .nav-cta {
-    display: none;
+    display: inline-flex;
 }
 
 .nav-links a[aria-current="location"],
