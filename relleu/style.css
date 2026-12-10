@@ -1782,7 +1782,7 @@ ul {
 @media print {
     @page {
         size: A4 portrait;
-        margin: 13mm 14mm 14mm 14mm;
+        margin: 15mm;
     }
 
     *,
@@ -1920,17 +1920,17 @@ ul {
 
     /* Espaiat compacte per a A4 */
     .hero {
-        padding: 0.35rem 0 1.4rem;
+        padding: 0.25rem 0 0.95rem;
     }
 
     .section {
-        padding: 1.35rem 0;
+        padding: 1.2rem 0;
     }
 
     .section--warm,
     .section--surface {
         background-color: #faf8f4 !important;
-        padding: 1.25rem 1rem;
+        padding: 1rem 0.9rem;
         border-radius: var(--radius-md);
     }
 
@@ -1944,6 +1944,8 @@ ul {
     .section-header {
         margin-bottom: 1rem;
         max-width: 100%;
+        break-inside: avoid;
+        page-break-inside: avoid;
         break-after: avoid;
         page-break-after: avoid;
     }
@@ -2008,28 +2010,65 @@ ul {
     }
 
     .timeline {
-        gap: 0.85rem;
+        gap: 0.65rem;
+        margin: 0;
+        list-style: none;
+        counter-reset: timeline-step;
         padding-left: 1.15rem;
     }
 
     .timeline-step {
+        counter-increment: timeline-step;
         break-inside: avoid;
         page-break-inside: avoid;
+    }
+
+    .timeline-tag::before {
+        content: counter(timeline-step) ". ";
+    }
+
+    .timeline-tag {
+        margin-bottom: 0.2rem;
+        font-size: 0.75rem;
+    }
+
+    .timeline-step h3 {
+        font-size: 1.04rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .timeline-step p {
+        font-size: 0.92rem;
+        line-height: 1.35;
+        margin-bottom: 0.25rem;
     }
 
     .timeline-step::before {
         left: calc(-1.15rem - 7px);
     }
 
+    #historia .section-header {
+        margin-bottom: 0.75rem;
+    }
+
+    #historia .section-header h2 {
+        font-size: 1.35rem;
+    }
+
+    #historia .section-lead {
+        font-size: 0.88rem;
+    }
+
     .story-prose p {
-        font-size: 0.92rem;
-        margin-bottom: 0.65rem;
+        font-size: 0.89rem;
+        line-height: 1.4;
+        margin-bottom: 0.55rem;
     }
 
     .story-note {
-        margin-top: 0.8rem;
-        padding: 0.85rem 1rem;
-        font-size: 0.86rem;
+        margin-top: 0.65rem;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.8rem;
         break-inside: avoid;
         page-break-inside: avoid;
     }
@@ -2052,6 +2091,14 @@ ul {
     .presence-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 0.55rem !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .presence-card,
+    .presence-channels > div {
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 
     .presence-card {
@@ -2130,6 +2177,18 @@ ul {
     }
 
     .space-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .space-capacity-table-wrap {
+        overflow: visible;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .space-capacity-table,
+    .space-capacity-table tr {
         break-inside: avoid;
         page-break-inside: avoid;
     }
@@ -2221,7 +2280,10 @@ ul {
         font-size: 0.82rem;
     }
 
-    #galeria {
+    #espais,
+    #condicions,
+    #galeria,
+    #contacte {
         break-before: page;
         page-break-before: always;
     }
